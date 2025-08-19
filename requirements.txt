@@ -1,0 +1,22 @@
+# Z-Calc Calculator Requirements
+
+# GUI Framework (modern UI)
+customtkinter>=5.2.0
+
+# Clipboard functionality
+pyperclip>=1.8.2
+
+# Testing framework (optional, for running tests)
+pytest>=7.0.0
+
+# Standard library modules (included with Python)
+# tkinter - GUI fallback (built-in)
+# math - Mathematical functions (built-in)
+# ast - Abstract syntax trees (built-in)
+# operator - Operator functions (built-in)
+# re - Regular expressions (built-in)
+# typing - Type hints (built-in)
+# functools - Higher-order functions (built-in)
+# os - Operating system interface (built-in)
+# sys - System-specific parameters (built-in)
+# unittest - Unit testing framework (built-in)

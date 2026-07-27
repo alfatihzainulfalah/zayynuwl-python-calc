@@ -60,6 +60,12 @@ class TestCalculatorEngine(unittest.TestCase):
         self.assertAlmostEqual(self.engine.evaluate("50%"), 0.5)
         self.assertAlmostEqual(self.engine.evaluate("25%"), 0.25)
         self.assertAlmostEqual(self.engine.evaluate("100 * 50%"), 50.0)
+
+    def test_modulo_operator(self):
+        """Test modulo operator support"""
+        self.assertAlmostEqual(self.engine.evaluate("10 % 3"), 1.0)
+        self.assertAlmostEqual(self.engine.evaluate("10%3"), 1.0)
+        self.assertAlmostEqual(self.engine.evaluate("5 % 2"), 1.0)
     
     def test_factorial(self):
         """Test factorial function"""

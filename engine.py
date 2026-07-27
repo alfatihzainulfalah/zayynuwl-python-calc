@@ -22,6 +22,7 @@ class CalculatorEngine:
             ast.Sub: operator.sub,
             ast.Mult: operator.mul,
             ast.Div: operator.truediv,
+            ast.Mod: operator.mod,
             ast.Pow: operator.pow,
             ast.USub: operator.neg,
             ast.UAdd: operator.pos,
@@ -90,31 +91,38 @@ class CalculatorEngine:
         """
         Preprocess expression to handle special cases
         """
-        # Remove whitespace
-        expr = expr.replace(' ', '')
-        
+        if expr is None:
+            return '0'
+
+        expr = expr.strip()
+
         # Handle empty expression
         if not expr:
             return '0'
-        
-        # Replace constants
-        for const, value in self.constants.items():
-            expr = expr.replace(const, str(value))
-        
-        # Handle percentage (convert x% to x/100)
-        expr = re.sub(r'(\d+(?:\.\d+)?)%', r'(\1/100)', expr)
-        
+
+        # Remove whitespace only around operators and parentheses so that
+        # malformed input like '2 3' remains invalid syntax.
+        expr = re.sub(r'\s*([+\-*/%^(),])\s*', r'\1', expr)
+
+        # Replace the Unicode pi symbol with the supported identifier and
+        # leave constants as names so implicit multiplication can be parsed
+        # correctly before evaluation.
+        expr = expr.replace('π', 'pi')
+
+        # Handle percentage only when it is a suffix, not a modulo operator.
+        expr = re.sub(r'(\d+(?:\.\d+)?)%(?![0-9A-Za-z(])', r'(\1/100)', expr)
+
         # Handle factorial (convert x! to factorial(x))
         expr = re.sub(r'(\d+(?:\.\d+)?)!', r'factorial(\1)', expr)
-        
-        # Handle implicit multiplication (e.g., 2π -> 2*π)
+
+        # Handle implicit multiplication (e.g., 2pi -> 2*pi)
         expr = re.sub(r'(\d)([a-zA-Z(])', r'\1*\2', expr)
         expr = re.sub(r'(\))(\d)', r'\1*\2', expr)
         expr = re.sub(r'(\))([a-zA-Z(])', r'\1*\2', expr)
-        
+
         # Handle powers (convert ^ to **)
         expr = expr.replace('^', '**')
-        
+
         return expr
     
     def _safe_eval(self, expr: str, angle_mode: str) -> float:
